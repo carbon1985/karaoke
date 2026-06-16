@@ -1,0 +1,52 @@
+name: karaoke
+channels:
+  - pytorch
+  - conda-forge
+  - defaults
+dependencies:
+  # Python 3.10 is a safer target for DDSP/TensorFlow than Python 3.11.
+  - python=3.10
+  - pip>=23
+  - setuptools
+  - wheel
+  - cython
+
+  # Core numeric/audio stack used by sing_gui.py, preprocess.py and tools.py.
+  - numpy<2
+  - scipy
+  - librosa
+  - soundfile
+  - libsndfile
+  - ffmpeg
+
+  # Realtime microphone fallback support.
+  - portaudio
+
+  # PyTorch stack for Demucs vocal separation. CPU builds are enough for this app.
+  - pytorch
+  - torchaudio
+  - cpuonly
+
+  # Qt/XCB runtime helpers for Linux desktop PySide6.
+  - libxcb
+  - libxkbcommon
+  - xcb-util
+  - xcb-util-cursor
+  - xcb-util-image
+  - xcb-util-keysyms
+  - xcb-util-renderutil
+  - xcb-util-wm
+
+  - pip:
+      # GUI application.
+      - PySide6==6.11.1
+      - sounddevice
+
+      # Preprocess pipeline.
+      - demucs
+      - mido
+
+      # AI pitch correction / synthesis options.
+      - pyworld
+      - tensorflow==2.15.*
+      - ddsp==3.7.0

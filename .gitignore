@@ -1,0 +1,36 @@
+# Python cache/build artifacts
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+*.egg-info/
+
+# Local editor/agent metadata
+.vscode/
+.idea/
+.agents/
+.codex/
+
+# Runtime/generated audio and preprocessing outputs
+output*/
+output_recordings/
+*.wav
+*.mp3
+*.flac
+*.mid
+*.midi
+
+# Local environment files
+.env
+.venv/
+venv/
+env/
+
+# OS clutter
+.DS_Store
+Thumbs.db
